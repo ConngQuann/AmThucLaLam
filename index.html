@@ -9,48 +9,49 @@
 <body>
     <navbar class="nbar">
      <a class="na" href="index.html">Home</a>
-     <a class="na">About</a>
-     <a class="na">Contacts</a>
-     <a class="na">Random Food🎰</a>
+     <a class="na" href="About.html">About</a>
+     <a class="na" href="Contacts.html">Contacts</a>
+     <a class="na" id="random-btn">Random Food🎰</a>
     </navbar>
     <h1 class="coolintro">Ẩm Thực Lạ Lẩm</h1>
     <h2 class="feacher">-Strange Foods-</h2>
+    <p class="Name">Warning</p>
     <h1 class="intropt2">
     <div class="introdown">
-    <p>Một số thực phẩm ở đây có giá cả cao</p>
+    <p>Một số thực phẩm ở đây có giá tiền cao</p>
     <p>A few foods in this page are expensive</p>
     </div>
     <img class="introimg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyxWKOx9w7g8HRg-pNd06ZO1IJ4x5mOTeAyaFzS35Rcw&s=10">
     </h1>
 
     <div class="hold">
-    <h1 class="Name">Phô Mai Thối</h1>
+    <a href="PhoMaiThoi.html" class="Name">Phô Mai Thối</a>
     <div class="foodhold">
-    <li class="food">
+    <a title="To description page" href="PhoMaiThoi.html" class="food">
     <img class="truefood" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZOzMlFJqpD6MZ63Nm744KlZnkgH3d5Vz-9KeTHUw9FQ&s=10"> 
     <h1 class="foodname">"Casu Martzu"</h1> 
     <h2 class="price">830,000 VND - 1,385,000 VND/kg</h2>  
     <h3 class="des">- If you don't mind the smell -</h3>
-    </li>
+    </a>
     </div>
     </div>
 
     <div class="hold">
-    <h1 class="Name">Rết Chiên</h1>
+    <a href="RetChien.html" class="Name">Rết Chiên</a>
     <div class="foodhold">
-    <li class="food">
+    <a title="To description page" href="RetChien.html" class="food">
     <img class="truefood" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbBRYa8ykG9sRUw99BFnwH4VFjK2_NxEVDTG0CqMqtpQ&s=10"> 
     <h1 class="foodname">"Fried Centipede"</h1> 
     <h2 class="price">20,000 VND - 80,000 VND/con</h2>  
     <h3 class="des">- You'll be fine if you don't have allergies -</h3>
-    </li>
+    </a>
     </div>
     </div>
 
     <div class="hold">
-    <a title="To description page" href="BoBien.html" class="Name">Bọ Biển</a>
+    <a href="BoBien.html" class="Name">Bọ Biển</a>
     <div class="foodhold">
-    <a title="To description page" href="BoBien.html" class="food">
+    <a href="BoBien.html" class="food">
     <img class="truefood" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6nEeXQAUSlKf4BeJL7e1FKlBrGvD1hKxEnSkqudDsVw&s=10"> 
     <h1 class="foodname">"Giant Isopod"</h1> 
     <h2 class="price">800,000 VND - 2,500,000 VND/kg</h2>  
@@ -58,8 +59,48 @@
     </a>
     </div>
     </div>
-    <footer>This isn't an order page, explore the world and try them yourself</footer>
-        
+    <div class="middle">
+        <h2 style="width: 60%;margin-left: 20%;margin-right:20%;" class="Name">Upload Món Ăn</h2>
+        <p class="desc">Có món lạ gì bạn biết không?<br> Hãy cho tôi biết!</p>
+    <div class="upload-box">
+        <form class="uplo" id="FoodForm">
+<label for="FName">Tên Món</label>
+<div class="middle">
+<input
+type="text"
+id="FName" 
+placeholder="Tên món ăn"
+required
+>
+            <label for="FImg">Hình Ảnh của Món</label>
+            <input
+                type="text"
+                id="FImg"
+                placeholder="Link Hình Ảnh"
+                required
+            >
+                                   <label for="FName">Chú Thích</label>
+                                   <input
+                                     type="text"
+                                     id="FDes"
+                                     placeholder="Chú Thích Món Ăn"
+                                     required
+                                     >
+                                                                          <button class="sub" type="submit">
+                                                                            Upload Món
+                                                                          </button></div>
+        </form>
+        <div class="middle">
+        <p class="success" id="message"></p>
+        </div>
+    </div>
+    </div>
+        <footer>This isn't an order page, explore the world and try them yourself
+            <br>
+            <br>Đây không phải là một nơi đặt món, hãy ra và khám phá các món trên thế giới
+        </footer>
+
+    <script src="index.js"></script>
 </body>
 
 <!-- git add . -->
