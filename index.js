@@ -21,7 +21,6 @@ document
     .addEventListener("submit", function(event) {
         event.preventDefault();
         // Lấy dữ liệu từ form
-        console.log("hello")
         let FName = document.getElementById("FName").value;
         let FImg = document.getElementById("FImg").value;
         let FDes = document.getElementById("FDes").value;
