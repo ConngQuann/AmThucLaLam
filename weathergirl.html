@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Weather Today</title>
+    <style>
+        body{
+            background-color: rgb(7, 129, 211);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main{
+            background-color: white;
+            height: 300px;
+            width: 500px;
+            margin-top: 30px;
+            border-radius: 15px;
+            box-shadow: 2px 2px 5px 0.1px black;
+        }
+
+        .weatherhold{
+            display: flex;
+            flex-direction: column;
+            width: 450px;
+            margin: 25px;
+        }
+
+        h2{
+            color: rgb(7, 129, 211);
+            font-size: 40px;
+            border-bottom: 2px solid rgb(204, 204, 204);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        input{
+            height: 50px;
+            border: 2px solid rgb(204, 204, 204);
+            color: rgb(100,100,100);
+            border-radius:5px ;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        h3{
+            text-align: center;
+            color: rgb(204, 204, 204);
+            margin: 0;
+            font-size: 25px;
+            margin: 5px;
+        }
+
+        button{
+            height: 50px;
+            background-color: rgb(7, 129, 211);
+            border: none;
+            border-radius: 5px;
+            color:white ;
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        h1{
+            color: white;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px){
+            .main{
+            height: 250px;
+            width: 85%;
+            margin-top: 24px;
+        }
+
+        .weatherhold{
+            width: 90%;
+            margin: 20px;
+        }
+
+        h2{
+            border-bottom: 2px solid rgb(204, 204, 204);
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        input{
+            height: 40px;
+        }
+
+        h3{
+            margin: 4px;
+        }
+
+        button{
+            height: 40px;
+        }
+        }
+
+    </style>
+</head>
+<div class="main">
+  <div class="weatherhold">
+    <h2>Weather App</h2>
+    <input type="text" placeholder="Enter City Name">
+    <h3>or</h3>
+    <button>Get Device Location</button>
+  </div>
+</div>
+
+<div id="weather-result">
+  <h1></h1>
+</div>
+
+<script>
+  const cityInput = document.querySelector(".weatherhold input");
+  const locationBtn = document.querySelector(".weatherhold button");
+  const weatherResult = document.getElementById("weather-result");
+  cityInput.addEventListener("keyup", (e) => {
+    if (e.key === "Enter" && cityInput.value.trim() !== "") {
+      getCityCoordinates(cityInput.value.trim());
+    }
+  });
+  locationBtn.addEventListener("click", () => {
+    if (navigator.geolocation) {
+      weatherResult.innerHTML = '<h1 style="color:white;text-shadow: 1px 1px 2px black;">Getting your location...</h1>';
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          getWeatherData(latitude, longitude, "Your Location");
+        },
+        () => {
+          weatherResult.innerHTML = "<h1 style='color: red;text-shadow: 1px 1px 2px black;'>Location access denied.</h1>";
+        }
+      );
+    } else {
+      weatherResult.innerHTML = '<h1 style="text-shadow: 1px 1px 2px black;">Geolocation is not supported by your browser.</h1>';
+    }
+  });
+  async function getCityCoordinates(cityName) {
+    weatherResult.innerHTML = '<h1 style="color:white;text-shadow: 1px 1px 2px black;">Searching...</h1>';
+    const geoUrl = `https://open-meteo.com{encodeURIComponent(cityName)}&count=1&language=en&format=json`;
+    try {
+      const response = await fetch(geoUrl);
+      const data = await response.json();
+
+      if (!data.results || data.results.length === 0) {
+        weatherResult.innerHTML = `<h1 style="color: red;text-shadow: 1px 1px 2px black;">City "${cityName}" not found.</h1>`;
+        return;
+      }
+      const { latitude, longitude, name, country } = data.results;
+      getWeatherData(latitude, longitude, `${name}, ${country}`);
+    } catch (error) {
+      weatherResult.innerHTML = "<h1 style='color: red;text-shadow: 1px 1px 2px black;'>Error finding city.</h1>";
+    }
+  }
+  async function getWeatherData(lat, lon, locationLabel) {
+    const weatherUrl = `https://open-meteo.com{lat}&longitude=${lon}&current_weather=true`;
+    try {
+      const response = await fetch(weatherUrl);
+      const data = await response.json();
+      const { temperature, windspeed } = data.current_weather;
+      weatherResult.innerHTML = `
+        <div style="margin-top: 15px;">
+          <h4 style="text-shadow: 1px 1px 2px black;">${locationLabel}</h4>
+          <h1 style="text-shadow: 1px 1px 2px black;"><strong>Temperature:</strong> ${temperature}°C</h1>
+          <h1 style="text-shadow: 1px 1px 2px black;"><strong>Wind Speed:</strong> ${windspeed} km/h</h1>
+        </div>
+      `;
+    } catch (error) {
+      weatherResult.innerHTML = "<h1 style='color: red;text-shadow: 1px 1px 2px black;'>Failed to fetch weather data.</h1>";
+    }
+  }
+</script>
+</body>
+</html>
